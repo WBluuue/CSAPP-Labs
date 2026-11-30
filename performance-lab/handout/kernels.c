@@ -19,6 +19,10 @@ team_t team = {
     ""                    /* Second member email addr (leave blank if none) */
 };
 
+/* Compute min and max of two integers, respectively */
+static int min(int a, int b) { return (a < b ? a : b); }
+static int max(int a, int b) { return (a > b ? a : b); }
+
 /***************
  * ROTATE KERNEL
  ***************/
@@ -26,6 +30,29 @@ team_t team = {
 /******************************************************
  * Your different versions of the rotate kernel go here
  ******************************************************/
+
+char rotate_v2_descr[]="rotate_v2: Cache blocking 16x16";
+void rotate_v2(int dim,pixel* src,pixel* dst)
+{
+    const int B=16;
+
+    int i,j,ii,jj;
+    for(jj=0;jj<dim;jj+=B)
+    {
+        const int j_end=min(dim,jj+B);
+        for(ii=0;ii<dim;ii+=B)
+        {
+            const int i_end=min(dim,ii+B);
+            for(j=jj;j<j_end;j++)
+            {
+                for(i=ii;i<i_end;i++)
+                {
+                    dst[RIDX(dim-1-j,i,dim)]=src[RIDX(i,j,dim)]; 
+                }
+            }
+        }
+    }
+}
 
 char rotate_v1_descr[]="rotate_v1: Loop interchange"; 
 void rotate_v1(int dim,pixel* src,pixel* dst)
@@ -77,6 +104,7 @@ void register_rotate_functions()
     add_rotate_function(&rotate, rotate_descr);   
     /* ... Register additional test functions here */
     add_rotate_function(&rotate_v1,rotate_v1_descr);
+    add_rotate_function(&rotate_v2, rotate_v2_descr);
 }
 
 
@@ -96,10 +124,6 @@ typedef struct {
     int blue;
     int num;
 } pixel_sum;
-
-/* Compute min and max of two integers, respectively */
-static int min(int a, int b) { return (a < b ? a : b); }
-static int max(int a, int b) { return (a > b ? a : b); }
 
 /* 
  * initialize_pixel_sum - Initializes all fields of sum to 0 
