@@ -27,6 +27,19 @@ team_t team = {
  * Your different versions of the rotate kernel go here
  ******************************************************/
 
+char rotate_v1_descr[]="rotate_v1: Loop interchange"; 
+void rotate_v1(int dim,pixel* src,pixel* dst)
+{
+    int i,j;
+    for(j=0;j<dim;j++)
+    {
+        for(i=0;i<dim;i++)
+        {
+            dst[RIDX(dim-1-j,i,dim)]=src[RIDX(i,j,dim)];
+        }
+    }
+}
+
 /* 
  * naive_rotate - The naive baseline version of rotate 
  */
@@ -63,6 +76,7 @@ void register_rotate_functions()
     add_rotate_function(&naive_rotate, naive_rotate_descr);   
     add_rotate_function(&rotate, rotate_descr);   
     /* ... Register additional test functions here */
+    add_rotate_function(&rotate_v1,rotate_v1_descr);
 }
 
 
