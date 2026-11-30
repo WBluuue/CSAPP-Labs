@@ -9,7 +9,7 @@ Optimize two image-processing kernels:
 
 ## Optimization Process
 
-- [ ] Establish baseline
+- [x] Establish baseline
 - [ ] Analyze original implementations
 - [ ] Optimize rotate
 - [ ] Optimize smooth
