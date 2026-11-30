@@ -10,7 +10,7 @@ Optimize two image-processing kernels:
 ## Optimization Process
 
 - [x] Establish baseline
-- [ ] Analyze original implementations
+- [x] Analyze original implementations
 - [ ] Optimize rotate
 - [ ] Optimize smooth
 - [ ] Validate correctness
@@ -19,7 +19,14 @@ Optimize two image-processing kernels:
 
 ## Benchmark Environment
 
-To be recorded.
+- OS: Arch Linux
+- Compiler: GCC
+- Compiler flags: `-Wall -O2 -m32`
+- CPU affinity: CPU 2
+- Repetitions: 5
+- Metric: CPE (Cycles Per Element)
+
+See [environment details](benchmarks/environment.txt).
 
 ## Results
 

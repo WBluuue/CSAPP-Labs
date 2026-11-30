@@ -31,6 +31,66 @@ static int max(int a, int b) { return (a > b ? a : b); }
  * Your different versions of the rotate kernel go here
  ******************************************************/
 
+static inline void rotate_blocked(int dim,pixel* src,pixel* dst,int B)
+{
+    int i,j,ii,jj;
+    for(jj=0;jj<dim;jj+=B)
+    {
+        const int j_end=min(dim,jj+B);
+        for(ii=0;ii<dim;ii+=B)
+        {
+            const int i_end=min(dim,ii+B);
+            for(j=jj;j<j_end;j++)
+            {
+                for(i=ii;i<i_end;i++)
+                {
+                    dst[RIDX(dim-1-j,i,dim)]=src[RIDX(i,j,dim)]; 
+                }
+            }
+        }
+    }
+}
+
+char rotate_b4_descr[]="rotate_b4: Cache blocking 4x4";
+void rotate_b4(int dim,pixel* src,pixel* dst)
+{
+    rotate_blocked(dim,src,dst,4);
+}
+
+char rotate_b8_descr[]="rotate_b8: Cache blocking 8x8";
+void rotate_b8(int dim,pixel* src,pixel* dst)
+{
+    rotate_blocked(dim,src,dst,8);
+}
+
+
+char rotate_b16_descr[]="rotate_b16: Cache blocking 16x16";
+void rotate_b16(int dim,pixel* src,pixel* dst)
+{
+    rotate_blocked(dim,src,dst,16);
+}
+
+
+char rotate_b32_descr[]="rotate_b32: Cache blocking 32x32";
+void rotate_b32(int dim,pixel* src,pixel* dst)
+{
+    rotate_blocked(dim,src,dst,32);
+}
+
+
+char rotate_b64_descr[]="rotate_b64: Cache blocking 64x64";
+void rotate_b64(int dim,pixel* src,pixel* dst)
+{
+    rotate_blocked(dim,src,dst,64);
+}
+
+
+char rotate_b128_descr[]="rotate_b128: Cache blocking 128x128";
+void rotate_b128(int dim,pixel* src,pixel* dst)
+{
+    rotate_blocked(dim,src,dst,128);
+}
+
 char rotate_v2_descr[]="rotate_v2: Cache blocking 16x16";
 void rotate_v2(int dim,pixel* src,pixel* dst)
 {
@@ -105,6 +165,12 @@ void register_rotate_functions()
     /* ... Register additional test functions here */
     add_rotate_function(&rotate_v1,rotate_v1_descr);
     add_rotate_function(&rotate_v2, rotate_v2_descr);
+    add_rotate_function(&rotate_b4, rotate_b4_descr);
+    add_rotate_function(&rotate_b8, rotate_b8_descr);
+    add_rotate_function(&rotate_b16, rotate_b16_descr);
+    add_rotate_function(&rotate_b32, rotate_b32_descr);
+    add_rotate_function(&rotate_b64, rotate_b64_descr);
+    add_rotate_function(&rotate_b128, rotate_b128_descr);
 }
 
 
