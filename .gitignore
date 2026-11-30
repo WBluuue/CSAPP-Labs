@@ -1,0 +1,29 @@
+# Build artifacts
+*.o
+*.a
+*.so
+*.out
+*.d
+
+# Lab executables
+/performance-lab/handout/driver
+
+# Debug and profiling artifacts
+core
+core.*
+perf.data
+perf.data.old
+gmon.out
+
+# Editor
+.vscode/
+.cache/
+compile_commands.json
+
+# Archives
+*.tar
+*.tar.gz
+
+# Temporary files
+*~
+*.swp
