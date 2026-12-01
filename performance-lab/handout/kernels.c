@@ -346,6 +346,74 @@ static pixel avg(int dim, int i, int j, pixel *src)
  * Your different versions of the smooth kernel go here
  ******************************************************/
 
+char smooth_v3_descr[]="smooth_v3: Sliding window";
+void smooth_v3(int dim,pixel* src,pixel* dst)
+{
+    if(dim<=0)
+    {
+        return;
+    }
+
+    if(dim==1)
+    {
+        dst[0]=src[0];
+        return;
+    }
+
+    int i,j,k;
+    for(i=1;i<dim-1;i++)
+    {
+        pixel* top=src+RIDX(i-1,0,dim);
+        pixel* mid=top+dim;
+        pixel* bot=mid+dim;
+        pixel* out=dst+RIDX(i,0,dim);
+
+        int red=0,green=0,blue=0;
+
+        //init window
+        for(k=0;k<3;k++)
+        {
+            red+=top[k].red+mid[k].red+bot[k].red;
+            green+=top[k].green+mid[k].green+bot[k].green;
+            blue+=top[k].blue+mid[k].blue+bot[k].blue;
+        }
+        out[1].red=red/9;
+        out[1].green=green/9;
+        out[1].blue=blue/9;
+
+        //slide
+        for(j=2;j<dim-1;j++)
+        {
+            int left=j-2;
+            int right=j+1;
+
+            red-=top[left].red+mid[left].red+bot[left].red;
+            green-=top[left].green+mid[left].green+bot[left].green;
+            blue-=top[left].blue+mid[left].blue+bot[left].blue;
+
+            red+=top[right].red+mid[right].red+bot[right].red;
+            green+=top[right].green+mid[right].green+bot[right].green;
+            blue+=top[right].blue+mid[right].blue+bot[right].blue;
+
+            out[j].red=red/9;
+            out[j].green=green/9;
+            out[j].blue=blue/9;
+        }
+    }
+
+    for(j=0;j<dim;j++)
+    {
+        dst[RIDX(0,j,dim)]=avg(dim,0,j,src);
+        dst[RIDX(dim-1,j,dim)]=avg(dim,dim-1,j,src);
+    }
+
+    for(i=1;i<dim-1;i++)
+    {
+        dst[RIDX(i,0,dim)]=avg(dim,i,0,src);
+        dst[RIDX(i,dim-1,dim)]=avg(dim,i,dim-1,src);
+    }
+}
+
 static inline pixel avg_interior_unrolled(int dim,int i,int j,pixel* src)
 {
     pixel* mid=src+RIDX(i,j,dim);
@@ -512,4 +580,5 @@ void register_smooth_functions() {
     /* ... Register additional test functions here */
     add_smooth_function(&smooth_v1, smooth_v1_descr);
     add_smooth_function(&smooth_v2,smooth_v2_descr);
+    add_smooth_function(&smooth_v3,smooth_v3_descr); 
 }
