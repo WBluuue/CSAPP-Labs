@@ -346,6 +346,267 @@ static pixel avg(int dim, int i, int j, pixel *src)
  * Your different versions of the smooth kernel go here
  ******************************************************/
 
+typedef struct
+{
+    int red,green,blue;
+}column_sum;
+
+static inline column_sum get_column_sum(pixel* top,pixel* mid,pixel* bot,int j)
+{
+    column_sum res;
+
+    res.red=top[j].red+mid[j].red+bot[j].red;
+    res.green=top[j].green+mid[j].green+bot[j].green;
+    res.blue=top[j].blue+mid[j].blue+bot[j].blue;
+
+    return res;
+}
+
+char smooth_v4_descr[]="smooth_v4: Column sum reuse";
+void smooth_v4(int dim,pixel* src,pixel* dst)
+{
+    if(dim<=0)
+    {
+        return;
+    }
+    if(dim==1)
+    {
+        dst[0]=src[0];
+        return;
+    }
+
+    int i,j;
+    for(i=1;i<dim-1;i++)
+    {
+        pixel* top=src+RIDX(i-1,0,dim);
+        pixel* mid=top+dim;
+        pixel* bot=mid+dim;
+        pixel* out=dst+RIDX(i,0,dim);
+
+        column_sum left=get_column_sum(top,mid,bot,0);
+        column_sum center=get_column_sum(top,mid,bot,1); 
+
+        for(j=1;j<dim-1;j++)
+        {
+            column_sum right=get_column_sum(top,mid,bot,j+1);
+
+            out[j].red=(left.red+center.red+right.red)/9;
+            out[j].green=(left.green+center.green+right.green)/9;
+            out[j].blue=(left.blue+center.blue+right.blue)/9;
+
+            left=center;
+            center=right;
+        }
+    }
+
+    for(j=0;j<dim;j++)
+    {
+        dst[RIDX(0,j,dim)]=avg(dim,0,j,src);
+        dst[RIDX(dim-1,j,dim)]=avg(dim,dim-1,j,src);
+    }
+
+    for(i=1;i<dim-1;i++)
+    {
+        dst[RIDX(i,0,dim)]=avg(dim,i,0,src);
+        dst[RIDX(i,dim-1,dim)]=avg(dim,i,dim-1,src);
+    }
+}
+
+char smooth_v3_descr[]="smooth_v3: Sliding window";
+void smooth_v3(int dim,pixel* src,pixel* dst)
+{
+    if(dim<=0)
+    {
+        return;
+    }
+    if(dim==1)
+    {
+        dst[0]=src[0];
+        return;
+    }
+
+    int i,j,k;
+    for(i=1;i<dim-1;i++)
+    {
+        pixel* top=src+RIDX(i-1,0,dim);
+        pixel* mid=top+dim;
+        pixel* bot=mid+dim;
+        pixel* out=dst+RIDX(i,0,dim);
+
+        int red=0,green=0,blue=0;
+
+        //init window
+        for(k=0;k<3;k++)
+        {
+            red+=top[k].red+mid[k].red+bot[k].red;
+            green+=top[k].green+mid[k].green+bot[k].green;
+            blue+=top[k].blue+mid[k].blue+bot[k].blue;
+        }
+        out[1].red=red/9;
+        out[1].green=green/9;
+        out[1].blue=blue/9;
+
+        //slide
+        for(j=2;j<dim-1;j++)
+        {
+            int left=j-2;
+            int right=j+1;
+
+            red-=top[left].red+mid[left].red+bot[left].red;
+            green-=top[left].green+mid[left].green+bot[left].green;
+            blue-=top[left].blue+mid[left].blue+bot[left].blue;
+
+            red+=top[right].red+mid[right].red+bot[right].red;
+            green+=top[right].green+mid[right].green+bot[right].green;
+            blue+=top[right].blue+mid[right].blue+bot[right].blue;
+
+            out[j].red=red/9;
+            out[j].green=green/9;
+            out[j].blue=blue/9;
+        }
+    }
+
+    for(j=0;j<dim;j++)
+    {
+        dst[RIDX(0,j,dim)]=avg(dim,0,j,src);
+        dst[RIDX(dim-1,j,dim)]=avg(dim,dim-1,j,src);
+    }
+
+    for(i=1;i<dim-1;i++)
+    {
+        dst[RIDX(i,0,dim)]=avg(dim,i,0,src);
+        dst[RIDX(i,dim-1,dim)]=avg(dim,i,dim-1,src);
+    }
+}
+
+static inline pixel avg_interior_unrolled(int dim,int i,int j,pixel* src)
+{
+    pixel* mid=src+RIDX(i,j,dim);
+    pixel* top=mid-dim;
+    pixel* bot=mid+dim;
+
+    int red=top[-1].red+top[0].red+top[1].red
+           +mid[-1].red+mid[0].red+mid[1].red
+           +bot[-1].red+bot[0].red+bot[1].red;
+
+    int green=top[-1].green+top[0].green+top[1].green
+             +mid[-1].green+mid[0].green+mid[1].green
+             +bot[-1].green+bot[0].green+bot[1].green;
+
+    int blue=top[-1].blue+top[0].blue+top[1].blue
+            +mid[-1].blue+mid[0].blue+mid[1].blue
+            +bot[-1].blue+bot[0].blue+bot[1].blue;
+
+    pixel result;
+    result.red=red/9;
+    result.green=green/9;
+    result.blue=blue/9;
+
+    return result;
+}
+
+char smooth_v2_descr[]="smooth_v2: Unrolled interior computation";
+void smooth_v2(int dim,pixel* src,pixel* dst)
+{
+    if(dim<=0)
+        return;
+
+    if(dim==1)
+    {
+        dst[0]=src[0];
+        return;
+    }
+
+    int i,j;
+
+    for(i=1;i<dim-1;i++)
+    {
+        for(j=1;j<dim-1;j++)
+        {
+            dst[RIDX(i,j,dim)]=avg_interior_unrolled(dim,i,j,src);
+        }
+    }
+
+    for(j=0;j<dim;j++)
+    {
+        dst[RIDX(0,j,dim)]=avg(dim,0,j,src);
+        dst[RIDX(dim-1,j,dim)]=avg(dim,dim-1,j,src);
+    }
+
+    for(i=1;i<dim-1;i++)
+    {
+        dst[RIDX(i,0,dim)]=avg(dim,i,0,src);
+        dst[RIDX(i,dim-1,dim)]=avg(dim,i,dim-1,src);
+    }
+}
+
+static inline pixel avg_interior(int dim,int i,int j,pixel* src)
+{
+    int red=0;
+    int green=0;
+    int blue=0;
+
+    int ii,jj;
+
+    for(ii=i-1;ii<=i+1;ii++)
+    {
+        for(jj=j-1;jj<=j+1;jj++)
+        {
+            pixel p=src[RIDX(ii,jj,dim)];
+
+            red+=p.red;
+            green+=p.green;
+            blue+=p.blue;
+        }
+    }
+
+    pixel result;
+
+    result.red=(unsigned short)(red/9);
+    result.green=(unsigned short)(green/9);
+    result.blue=(unsigned short)(blue/9);
+
+    return result;
+}
+
+char smooth_v1_descr[]="smooth_v1: Boundary specialization";
+void smooth_v1(int dim,pixel* src,pixel* dst)
+{
+    int i,j;
+
+    if(dim<=0)
+    {
+        return ;
+    }
+    if(dim==1)
+    {
+        dst[0]=src[0];
+        return ;
+    }
+
+    for(i=1;i<dim-1;i++)
+    {
+        for(j=1;j<dim-1;j++)
+        {
+            dst[RIDX(i,j,dim)]=avg_interior(dim,i,j,src);
+        }
+    }
+
+    for(j=0;j<dim;j++)
+    {
+        dst[RIDX(0,j,dim)]=avg(dim,0,j,src);
+
+        dst[RIDX(dim-1,j,dim)]=avg(dim,dim-1,j,src);
+    }
+
+    for(i=1;i<dim-1;i++)
+    {
+        dst[RIDX(i,0,dim)]=avg(dim,i,0,src);
+
+        dst[RIDX(i,dim-1,dim)]=avg(dim,i,dim-1,src);
+    }
+}
+
 /*
  * naive_smooth - The naive baseline version of smooth 
  */
@@ -366,7 +627,7 @@ void naive_smooth(int dim, pixel *src, pixel *dst)
 char smooth_descr[] = "smooth: Current working version";
 void smooth(int dim, pixel *src, pixel *dst) 
 {
-    naive_smooth(dim, src, dst);
+    smooth_v4(dim,src,dst);
 }
 
 
@@ -382,5 +643,8 @@ void register_smooth_functions() {
     add_smooth_function(&smooth, smooth_descr);
     add_smooth_function(&naive_smooth, naive_smooth_descr);
     /* ... Register additional test functions here */
+    add_smooth_function(&smooth_v1, smooth_v1_descr);
+    add_smooth_function(&smooth_v2,smooth_v2_descr);
+    add_smooth_function(&smooth_v3,smooth_v3_descr); 
+    add_smooth_function(&smooth_v4,smooth_v4_descr);
 }
-
