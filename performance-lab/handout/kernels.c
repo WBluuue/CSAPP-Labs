@@ -31,6 +31,81 @@ static int max(int a, int b) { return (a > b ? a : b); }
  * Your different versions of the rotate kernel go here
  ******************************************************/
 
+char rotate_v4_descr[]="rotate_v4: Blocked with 4-way unrolling";
+
+void rotate_v4(int dim,pixel* src,pixel* dst)
+{
+    const int B=32;
+
+    int i,j,ii,jj;
+    for(jj=0;jj<dim;jj+=B)
+    {
+        const int j_end=min(dim,jj+B);
+
+        for(ii=0;ii<dim;ii+=B)
+        {
+            const int i_end=min(dim,ii+B);
+
+            for(j=jj;j<j_end;j++)
+            {
+                int s=RIDX(ii,j,dim);
+                int d=RIDX(dim-1-j,ii,dim);
+
+                for(i=ii;i+3<i_end;i+=4)
+                {
+                    dst[d]=src[s];
+                    dst[d+1]=src[s+dim];
+                    dst[d+2]=src[s+2*dim];
+                    dst[d+3]=src[s+3*dim];
+
+                    s+=4*dim;
+                    d+=4;
+                }
+
+                for(;i<i_end;i++)
+                {
+                    dst[d]=src[s];
+
+                    s+=dim;
+                    d++;
+                }
+            }
+        }
+    }
+}
+
+char rotate_v3_descr[]="rotate_v3: Blocked with incremental indexing";
+
+void rotate_v3(int dim,pixel* src,pixel* dst)
+{
+    const int B=32;
+
+    int i,j,ii,jj;
+    for(jj=0;jj<dim;jj+=B)
+    {
+        const int j_end=min(dim,jj+B);
+
+        for(ii=0;ii<dim;ii+=B)
+        {
+            const int i_end=min(dim,ii+B);
+
+            for(j=jj;j<j_end;j++)
+            {
+                int s=RIDX(ii,j,dim);
+                int d=RIDX(dim-1-j,ii,dim);
+
+                for(i=ii;i<i_end;i++)
+                {
+                    dst[d]=src[s];
+
+                    s+=dim;
+                    d++;
+                }
+            }
+        }
+    }
+}
+
 static inline void rotate_blocked(int dim,pixel* src,pixel* dst,int B)
 {
     int i,j,ii,jj;
@@ -165,12 +240,16 @@ void register_rotate_functions()
     /* ... Register additional test functions here */
     add_rotate_function(&rotate_v1,rotate_v1_descr);
     add_rotate_function(&rotate_v2, rotate_v2_descr);
+    
     add_rotate_function(&rotate_b4, rotate_b4_descr);
     add_rotate_function(&rotate_b8, rotate_b8_descr);
     add_rotate_function(&rotate_b16, rotate_b16_descr);
     add_rotate_function(&rotate_b32, rotate_b32_descr);
     add_rotate_function(&rotate_b64, rotate_b64_descr);
     add_rotate_function(&rotate_b128, rotate_b128_descr);
+    
+    add_rotate_function(&rotate_v3, rotate_v3_descr);
+    add_rotate_function(&rotate_v4, rotate_v4_descr);
 }
 
 
