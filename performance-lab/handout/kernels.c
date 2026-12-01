@@ -346,6 +346,72 @@ static pixel avg(int dim, int i, int j, pixel *src)
  * Your different versions of the smooth kernel go here
  ******************************************************/
 
+typedef struct
+{
+    int red,green,blue;
+}column_sum;
+
+static inline column_sum get_column_sum(pixel* top,pixel* mid,pixel* bot,int j)
+{
+    column_sum res;
+
+    res.red=top[j].red+mid[j].red+bot[j].red;
+    res.green=top[j].green+mid[j].green+bot[j].green;
+    res.blue=top[j].blue+mid[j].blue+bot[j].blue;
+
+    return res;
+}
+
+char smooth_v4_descr[]="smooth_v4: Column sum reuse";
+void smooth_v4(int dim,pixel* src,pixel* dst)
+{
+    if(dim<=0)
+    {
+        return;
+    }
+    if(dim==1)
+    {
+        dst[0]=src[0];
+        return;
+    }
+
+    int i,j;
+    for(i=1;i<dim-1;i++)
+    {
+        pixel* top=src+RIDX(i-1,0,dim);
+        pixel* mid=top+dim;
+        pixel* bot=mid+dim;
+        pixel* out=dst+RIDX(i,0,dim);
+
+        column_sum left=get_column_sum(top,mid,bot,0);
+        column_sum center=get_column_sum(top,mid,bot,1);
+
+        for(j=1;j<dim-1;j++)
+        {
+            column_sum right=get_column_sum(top,mid,bot,j+1);
+
+            out[j].red=(left.red+center.red+right.red)/9;
+            out[j].green=(left.green+center.green+right.green)/9;
+            out[j].blue=(left.blue+center.blue+right.blue)/9;
+
+            left=center;
+            center=right;
+        }
+    }
+
+    for(j=0;j<dim;j++)
+    {
+        dst[RIDX(0,j,dim)]=avg(dim,0,j,src);
+        dst[RIDX(dim-1,j,dim)]=avg(dim,dim-1,j,src);
+    }
+
+    for(i=1;i<dim-1;i++)
+    {
+        dst[RIDX(i,0,dim)]=avg(dim,i,0,src);
+        dst[RIDX(i,dim-1,dim)]=avg(dim,i,dim-1,src);
+    }
+}
+
 char smooth_v3_descr[]="smooth_v3: Sliding window";
 void smooth_v3(int dim,pixel* src,pixel* dst)
 {
@@ -353,7 +419,6 @@ void smooth_v3(int dim,pixel* src,pixel* dst)
     {
         return;
     }
-
     if(dim==1)
     {
         dst[0]=src[0];
@@ -581,4 +646,5 @@ void register_smooth_functions() {
     add_smooth_function(&smooth_v1, smooth_v1_descr);
     add_smooth_function(&smooth_v2,smooth_v2_descr);
     add_smooth_function(&smooth_v3,smooth_v3_descr); 
+    add_smooth_function(&smooth_v4,smooth_v4_descr);
 }

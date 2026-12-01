@@ -25,7 +25,7 @@ Optimize two image-processing kernels:
   - [x] Boundary specialization
   - [x] Fixed neighborhood unrolling
   - [x] Sliding window optimization
-  - [ ] Column sum reuse
+  - [x] Column sum reuse
   - [ ] Select final implementation
 - [ ] Final correctness validation
 - [ ] Compare performance
