@@ -1,0 +1,190 @@
+===== Run 1 =====
+Teamname: 1
+Member 1: 2
+Email 1: 3
+
+Rotate: Version = naive_rotate: Naive baseline implementation:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.7	1.0	2.9	3.7	5.8
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		19.6	39.5	15.8	17.6	16.4	20.4
+
+Rotate: Version = rotate: Current working version:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.7	1.0	2.9	3.7	5.6
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		19.8	39.3	15.8	17.6	16.7	20.5
+
+Rotate: Version = rotate_v1: Loop interchange:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.7	0.8	1.1	1.3	2.4
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		22.2	51.4	41.4	49.7	39.9	39.3
+
+Smooth: Version = smooth: Current working version:
+Dim		32	64	128	256	512	Mean
+Your CPEs	16.9	16.9	16.9	17.2	18.9
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		41.0	41.3	41.6	41.7	38.1	40.7
+
+Smooth: Version = naive_smooth: Naive baseline implementation:
+Dim		32	64	128	256	512	Mean
+Your CPEs	18.9	17.9	21.1	18.8	18.2
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		36.8	39.1	33.3	38.2	39.7	37.3
+
+Summary of Your Best Scores:
+  Rotate: 39.3 (rotate_v1: Loop interchange)
+  Smooth: 40.7 (smooth: Current working version)
+===== Run 2 =====
+Teamname: 1
+Member 1: 2
+Email 1: 3
+
+Rotate: Version = naive_rotate: Naive baseline implementation:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	1.0	3.0	3.8	5.7
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		19.4	39.3	15.5	17.5	16.6	20.3
+
+Rotate: Version = rotate: Current working version:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	1.0	3.0	3.8	5.8
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		19.5	39.3	15.6	17.5	16.3	20.2
+
+Rotate: Version = rotate_v1: Loop interchange:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.7	0.7	1.1	1.3	2.5
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		22.5	56.6	41.2	50.7	37.4	39.8
+
+Smooth: Version = smooth: Current working version:
+Dim		32	64	128	256	512	Mean
+Your CPEs	16.6	16.6	16.9	17.5	20.0
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		41.8	42.1	41.5	41.0	36.1	40.4
+
+Smooth: Version = naive_smooth: Naive baseline implementation:
+Dim		32	64	128	256	512	Mean
+Your CPEs	18.6	18.6	19.8	18.6	17.8
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		37.4	37.5	35.4	38.5	40.5	37.8
+
+Summary of Your Best Scores:
+  Rotate: 39.8 (rotate_v1: Loop interchange)
+  Smooth: 40.4 (smooth: Current working version)
+===== Run 3 =====
+Teamname: 1
+Member 1: 2
+Email 1: 3
+
+Rotate: Version = naive_rotate: Naive baseline implementation:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	1.8	1.0	2.9	4.0	5.5
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		8.3	39.3	15.7	16.6	17.1	17.1
+
+Rotate: Version = rotate: Current working version:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	1.0	2.9	3.8	5.5
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		17.5	38.4	15.8	17.5	17.1	20.0
+
+Rotate: Version = rotate_v1: Loop interchange:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.6	0.7	1.2	1.5	2.7
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		22.6	58.4	37.7	45.1	35.6	38.1
+
+Smooth: Version = smooth: Current working version:
+Dim		32	64	128	256	512	Mean
+Your CPEs	17.3	19.5	16.9	18.3	19.9
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		40.1	35.8	41.5	39.1	36.3	38.5
+
+Smooth: Version = naive_smooth: Naive baseline implementation:
+Dim		32	64	128	256	512	Mean
+Your CPEs	20.2	20.1	20.1	19.3	18.8
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		34.5	34.7	34.9	37.1	38.5	35.9
+
+Summary of Your Best Scores:
+  Rotate: 38.1 (rotate_v1: Loop interchange)
+  Smooth: 38.5 (smooth: Current working version)
+===== Run 4 =====
+Teamname: 1
+Member 1: 2
+Email 1: 3
+
+Rotate: Version = naive_rotate: Naive baseline implementation:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	1.0	3.0	3.8	5.5
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		19.5	39.5	15.6	17.5	17.2	20.5
+
+Rotate: Version = rotate: Current working version:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	1.1	3.0	3.8	5.5
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		19.5	37.8	15.5	17.3	17.3	20.3
+
+Rotate: Version = rotate_v1: Loop interchange:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.6	0.7	1.1	1.5	2.4
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		22.7	56.4	41.4	42.8	39.1	38.9
+
+Smooth: Version = smooth: Current working version:
+Dim		32	64	128	256	512	Mean
+Your CPEs	16.9	16.8	16.5	19.0	18.2
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		41.0	41.5	42.5	37.7	39.7	40.5
+
+Smooth: Version = naive_smooth: Naive baseline implementation:
+Dim		32	64	128	256	512	Mean
+Your CPEs	20.4	19.4	20.7	19.4	19.3
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		34.0	35.9	34.0	37.0	37.5	35.7
+
+Summary of Your Best Scores:
+  Rotate: 38.9 (rotate_v1: Loop interchange)
+  Smooth: 40.5 (smooth: Current working version)
+===== Run 5 =====
+Teamname: 1
+Member 1: 2
+Email 1: 3
+
+Rotate: Version = naive_rotate: Naive baseline implementation:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	1.0	2.9	4.1	5.5
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		18.0	39.3	15.8	16.0	17.1	19.8
+
+Rotate: Version = rotate: Current working version:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.7	1.0	2.9	3.8	5.5
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		19.7	39.1	15.9	17.6	17.3	20.6
+
+Rotate: Version = rotate_v1: Loop interchange:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.6	0.7	1.3	1.5	2.4
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		22.9	56.4	36.9	44.9	38.8	38.4
+
+Smooth: Version = smooth: Current working version:
+Dim		32	64	128	256	512	Mean
+Your CPEs	17.2	17.1	19.0	18.3	20.3
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		40.3	40.7	36.9	39.1	35.7	38.5
+
+Smooth: Version = naive_smooth: Naive baseline implementation:
+Dim		32	64	128	256	512	Mean
+Your CPEs	19.0	18.9	18.9	19.0	19.8
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		36.5	36.9	37.2	37.8	36.5	37.0
+
+Summary of Your Best Scores:
+  Rotate: 38.4 (rotate_v1: Loop interchange)
+  Smooth: 38.5 (smooth: Current working version)

@@ -19,6 +19,10 @@ team_t team = {
     ""                    /* Second member email addr (leave blank if none) */
 };
 
+/* Compute min and max of two integers, respectively */
+static int min(int a, int b) { return (a < b ? a : b); }
+static int max(int a, int b) { return (a > b ? a : b); }
+
 /***************
  * ROTATE KERNEL
  ***************/
@@ -26,6 +30,195 @@ team_t team = {
 /******************************************************
  * Your different versions of the rotate kernel go here
  ******************************************************/
+
+char rotate_v4_descr[]="rotate_v4: Blocked with 4-way unrolling";
+
+void rotate_v4(int dim,pixel* src,pixel* dst)
+{
+    const int B=32;
+
+    int i,j,ii,jj;
+    for(jj=0;jj<dim;jj+=B)
+    {
+        const int j_end=min(dim,jj+B);
+
+        for(ii=0;ii<dim;ii+=B)
+        {
+            const int i_end=min(dim,ii+B);
+
+            for(j=jj;j<j_end;j++)
+            {
+                int s=RIDX(ii,j,dim);
+                int d=RIDX(dim-1-j,ii,dim);
+
+                for(i=ii;i+3<i_end;i+=4)
+                {
+                    dst[d]=src[s];
+                    dst[d+1]=src[s+dim];
+                    dst[d+2]=src[s+2*dim];
+                    dst[d+3]=src[s+3*dim];
+
+                    s+=4*dim;
+                    d+=4;
+                }
+
+                for(;i<i_end;i++)
+                {
+                    dst[d]=src[s];
+
+                    s+=dim;
+                    d++;
+                }
+            }
+        }
+    }
+}
+
+char rotate_v3_descr[]="rotate_v3: Blocked with incremental indexing";
+
+void rotate_v3(int dim,pixel* src,pixel* dst)
+{
+    const int B=32;
+
+    int i,j,ii,jj;
+    for(jj=0;jj<dim;jj+=B)
+    {
+        const int j_end=min(dim,jj+B);
+
+        for(ii=0;ii<dim;ii+=B)
+        {
+            const int i_end=min(dim,ii+B);
+
+            for(j=jj;j<j_end;j++)
+            {
+                int s=RIDX(ii,j,dim);
+                int d=RIDX(dim-1-j,ii,dim);
+
+                for(i=ii;i<i_end;i++)
+                {
+                    dst[d]=src[s];
+
+                    s+=dim;
+                    d++;
+                }
+            }
+        }
+    }
+}
+
+static inline void rotate_blocked(int dim,pixel* src,pixel* dst,int B)
+{
+    int i,j,ii,jj;
+    for(jj=0;jj<dim;jj+=B)
+    {
+        const int j_end=min(dim,jj+B);
+        for(ii=0;ii<dim;ii+=B)
+        {
+            const int i_end=min(dim,ii+B);
+            for(j=jj;j<j_end;j++)
+            {
+                for(i=ii;i<i_end;i++)
+                {
+                    dst[RIDX(dim-1-j,i,dim)]=src[RIDX(i,j,dim)]; 
+                }
+            }
+        }
+    }
+}
+
+char rotate_b4_descr[]="rotate_b4: Cache blocking 4x4";
+void rotate_b4(int dim,pixel* src,pixel* dst)
+{
+    rotate_blocked(dim,src,dst,4);
+}
+
+char rotate_b8_descr[]="rotate_b8: Cache blocking 8x8";
+void rotate_b8(int dim,pixel* src,pixel* dst)
+{
+    rotate_blocked(dim,src,dst,8);
+}
+
+
+char rotate_b16_descr[]="rotate_b16: Cache blocking 16x16";
+void rotate_b16(int dim,pixel* src,pixel* dst)
+{
+    rotate_blocked(dim,src,dst,16);
+}
+
+
+char rotate_b32_descr[]="rotate_b32: Cache blocking 32x32";
+void rotate_b32(int dim,pixel* src,pixel* dst)
+{
+    rotate_blocked(dim,src,dst,32);
+}
+
+
+char rotate_b64_descr[]="rotate_b64: Cache blocking 64x64";
+void rotate_b64(int dim,pixel* src,pixel* dst)
+{
+    rotate_blocked(dim,src,dst,64);
+}
+
+
+char rotate_b128_descr[]="rotate_b128: Cache blocking 128x128";
+void rotate_b128(int dim,pixel* src,pixel* dst)
+{
+    rotate_blocked(dim,src,dst,128);
+}
+
+char rotate_v2_descr[]="rotate_v2: Cache blocking 16x16";
+void rotate_v2(int dim,pixel* src,pixel* dst)
+{
+    const int B=16;
+
+    int i,j,ii,jj;
+    for(jj=0;jj<dim;jj+=B)
+    {
+        const int j_end=min(dim,jj+B);
+        for(ii=0;ii<dim;ii+=B)
+        {
+            const int i_end=min(dim,ii+B);
+            for(j=jj;j<j_end;j++)
+            {
+                for(i=ii;i<i_end;i++)
+                {
+                    dst[RIDX(dim-1-j,i,dim)]=src[RIDX(i,j,dim)]; 
+                }
+            }
+        }
+    }
+}
+
+char rotate_dispatch_descr[]="rotate_dispatch: Adaptive block size";
+
+void rotate_dispatch(int dim,pixel* src,pixel* dst)
+{
+    if(dim<=128)
+    {
+        rotate_b64(dim,src,dst);
+    }
+    else if(dim<=512)
+    {
+        rotate_b32(dim,src,dst);
+    }
+    else
+    {
+        rotate_v2(dim,src,dst);
+    }
+}
+
+char rotate_v1_descr[]="rotate_v1: Loop interchange"; 
+void rotate_v1(int dim,pixel* src,pixel* dst)
+{
+    int i,j;
+    for(j=0;j<dim;j++)
+    {
+        for(i=0;i<dim;i++)
+        {
+            dst[RIDX(dim-1-j,i,dim)]=src[RIDX(i,j,dim)];
+        }
+    }
+}
 
 /* 
  * naive_rotate - The naive baseline version of rotate 
@@ -45,9 +238,9 @@ void naive_rotate(int dim, pixel *src, pixel *dst)
  * IMPORTANT: This is the version you will be graded on
  */
 char rotate_descr[] = "rotate: Current working version";
-void rotate(int dim, pixel *src, pixel *dst) 
+void rotate(int dim, pixel *src, pixel *dst)
 {
-    naive_rotate(dim, src, dst);
+    rotate_dispatch(dim,src,dst);
 }
 
 /*********************************************************************
@@ -63,6 +256,20 @@ void register_rotate_functions()
     add_rotate_function(&naive_rotate, naive_rotate_descr);   
     add_rotate_function(&rotate, rotate_descr);   
     /* ... Register additional test functions here */
+    add_rotate_function(&rotate_v1,rotate_v1_descr);
+    add_rotate_function(&rotate_v2, rotate_v2_descr);
+    
+    add_rotate_function(&rotate_b4, rotate_b4_descr);
+    add_rotate_function(&rotate_b8, rotate_b8_descr);
+    add_rotate_function(&rotate_b16, rotate_b16_descr);
+    add_rotate_function(&rotate_b32, rotate_b32_descr);
+    add_rotate_function(&rotate_b64, rotate_b64_descr);
+    add_rotate_function(&rotate_b128, rotate_b128_descr);
+    
+    add_rotate_function(&rotate_v3, rotate_v3_descr);
+    add_rotate_function(&rotate_v4, rotate_v4_descr);
+
+    add_rotate_function(&rotate_dispatch,rotate_dispatch_descr);
 }
 
 
@@ -82,10 +289,6 @@ typedef struct {
     int blue;
     int num;
 } pixel_sum;
-
-/* Compute min and max of two integers, respectively */
-static int min(int a, int b) { return (a < b ? a : b); }
-static int max(int a, int b) { return (a > b ? a : b); }
 
 /* 
  * initialize_pixel_sum - Initializes all fields of sum to 0 

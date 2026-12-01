@@ -1,0 +1,400 @@
+===== Run 1 =====
+Teamname: 1
+Member 1: 2
+Email 1: 3
+
+Rotate: Version = naive_rotate: Naive baseline implementation:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.9	1.0	3.0	4.2	6.6
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		16.6	39.2	15.7	15.7	14.4	18.7
+
+Rotate: Version = rotate: Current working version:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.9	1.1	3.0	3.8	6.5
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		17.2	38.1	15.7	17.5	14.6	19.2
+
+Rotate: Version = rotate_v1: Loop interchange:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.6	0.7	1.1	1.5	2.6
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		23.1	56.3	41.3	45.1	36.9	38.9
+
+Rotate: Version = rotate_v2: Cache blocking 16x16:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	0.8	0.8	1.0	1.1
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		19.2	50.7	55.7	68.3	87.9	50.4
+
+Rotate: Version = rotate_b4: Cache blocking 4x4:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	1.3	1.3	1.4	1.6	1.6
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		11.4	31.9	33.6	41.4	59.2	31.3
+
+Rotate: Version = rotate_b8: Cache blocking 8x8:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	1.0	1.0	1.0	1.2	1.4
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		14.6	39.1	44.4	55.2	69.5	39.6
+
+Rotate: Version = rotate_b16: Cache blocking 16x16:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	0.8	0.8	1.0	1.2
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		18.3	48.5	55.5	69.0	76.3	48.1
+
+Rotate: Version = rotate_b32: Cache blocking 32x32:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	0.7	0.7	1.0	1.4
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		19.6	56.5	66.4	69.2	65.4	50.6
+
+Rotate: Version = rotate_b64: Cache blocking 64x64:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.6	0.7	0.7	1.4	1.6
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		23.2	60.0	69.0	48.6	58.3	48.6
+
+Rotate: Version = rotate_b128: Cache blocking 128x128:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.6	0.7	1.1	1.6	1.5
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		23.1	55.6	40.9	41.5	61.4	42.2
+
+Smooth: Version = smooth: Current working version:
+Dim		32	64	128	256	512	Mean
+Your CPEs	18.2	17.9	18.7	18.9	20.5
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		38.1	39.0	37.4	37.9	35.2	37.5
+
+Smooth: Version = naive_smooth: Naive baseline implementation:
+Dim		32	64	128	256	512	Mean
+Your CPEs	20.5	20.3	20.7	18.9	19.8
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		34.0	34.4	33.9	38.0	36.4	35.3
+
+Summary of Your Best Scores:
+  Rotate: 50.6 (rotate_b32: Cache blocking 32x32)
+  Smooth: 37.5 (smooth: Current working version)
+===== Run 2 =====
+Teamname: 1
+Member 1: 2
+Email 1: 3
+
+Rotate: Version = naive_rotate: Naive baseline implementation:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	1.0	3.0	3.8	5.6
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		18.8	39.5	15.7	17.3	17.0	20.3
+
+Rotate: Version = rotate: Current working version:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.9	1.0	3.0	4.0	5.5
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		16.6	39.2	15.7	16.3	17.2	19.6
+
+Rotate: Version = rotate_v1: Loop interchange:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.7	0.7	1.1	1.7	2.7
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		21.3	58.5	41.5	39.9	35.4	37.4
+
+Rotate: Version = rotate_v2: Cache blocking 16x16:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	0.8	0.8	1.0	1.2
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		19.5	51.5	59.0	65.9	76.5	49.6
+
+Rotate: Version = rotate_b4: Cache blocking 4x4:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	1.3	1.3	1.4	1.6	1.6
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		11.4	31.8	34.3	41.6	57.6	31.2
+
+Rotate: Version = rotate_b8: Cache blocking 8x8:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	1.0	1.0	1.1	1.2	1.2
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		15.1	38.5	43.9	54.5	77.2	40.4
+
+Rotate: Version = rotate_b16: Cache blocking 16x16:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	0.8	0.8	1.0	1.2
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		18.9	50.4	56.8	67.9	78.2	49.1
+
+Rotate: Version = rotate_b32: Cache blocking 32x32:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.7	0.7	0.7	0.9	1.3
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		20.6	55.8	66.6	70.0	73.6	52.3
+
+Rotate: Version = rotate_b64: Cache blocking 64x64:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.7	0.7	0.7	1.2	1.7
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		21.4	58.5	71.3	53.4	57.0	48.6
+
+Rotate: Version = rotate_b128: Cache blocking 128x128:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.7	0.7	1.2	1.6	1.5
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		22.3	54.7	38.7	41.8	61.0	41.3
+
+Smooth: Version = smooth: Current working version:
+Dim		32	64	128	256	512	Mean
+Your CPEs	18.8	17.8	18.9	20.2	19.3
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		37.0	39.1	37.1	35.5	37.4	37.2
+
+Smooth: Version = naive_smooth: Naive baseline implementation:
+Dim		32	64	128	256	512	Mean
+Your CPEs	19.5	19.3	19.2	19.3	19.7
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		35.7	36.1	36.5	37.2	36.7	36.4
+
+Summary of Your Best Scores:
+  Rotate: 52.3 (rotate_b32: Cache blocking 32x32)
+  Smooth: 37.2 (smooth: Current working version)
+===== Run 3 =====
+Teamname: 1
+Member 1: 2
+Email 1: 3
+
+Rotate: Version = naive_rotate: Naive baseline implementation:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	1.0	3.2	4.4	5.7
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		18.7	39.7	14.3	15.0	16.6	19.2
+
+Rotate: Version = rotate: Current working version:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	1.0	1.1	3.0	4.0	5.6
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		15.0	37.5	15.5	16.4	16.9	18.9
+
+Rotate: Version = rotate_v1: Loop interchange:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.6	0.7	1.1	1.7	2.9
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		23.7	58.0	41.4	39.6	32.8	37.5
+
+Rotate: Version = rotate_v2: Cache blocking 16x16:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	0.8	0.8	1.0	1.1
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		17.6	51.5	57.8	66.2	82.2	49.1
+
+Rotate: Version = rotate_b4: Cache blocking 4x4:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	1.2	1.2	1.4	1.6	1.6
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		12.2	33.0	34.3	40.4	57.3	31.7
+
+Rotate: Version = rotate_b8: Cache blocking 8x8:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	1.0	1.0	1.0	1.2	1.4
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		14.3	39.7	44.3	53.9	69.3	39.3
+
+Rotate: Version = rotate_b16: Cache blocking 16x16:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	0.8	0.8	1.0	1.2
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		18.1	48.0	55.5	65.2	79.3	47.8
+
+Rotate: Version = rotate_b32: Cache blocking 32x32:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.7	0.7	0.7	1.0	1.5
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		20.7	56.0	66.4	68.4	62.3	50.5
+
+Rotate: Version = rotate_b64: Cache blocking 64x64:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.7	0.7	0.7	1.2	1.7
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		21.3	60.0	67.5	52.9	56.0	48.0
+
+Rotate: Version = rotate_b128: Cache blocking 128x128:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.7	0.7	1.2	1.5	1.7
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		21.6	53.9	40.2	44.3	54.7	40.8
+
+Smooth: Version = smooth: Current working version:
+Dim		32	64	128	256	512	Mean
+Your CPEs	19.6	19.5	18.3	19.3	19.7
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		35.5	35.8	38.4	37.2	36.6	36.7
+
+Smooth: Version = naive_smooth: Naive baseline implementation:
+Dim		32	64	128	256	512	Mean
+Your CPEs	21.2	21.0	19.8	20.6	20.5
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		32.9	33.2	35.4	34.7	35.3	34.3
+
+Summary of Your Best Scores:
+  Rotate: 50.5 (rotate_b32: Cache blocking 32x32)
+  Smooth: 36.7 (smooth: Current working version)
+===== Run 4 =====
+Teamname: 1
+Member 1: 2
+Email 1: 3
+
+Rotate: Version = naive_rotate: Naive baseline implementation:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	1.0	3.1	4.2	6.1
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		18.7	39.9	14.8	15.6	15.6	19.3
+
+Rotate: Version = rotate: Current working version:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.9	1.0	3.0	4.3	6.1
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		16.5	39.4	15.7	15.5	15.5	19.0
+
+Rotate: Version = rotate_v1: Loop interchange:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.6	0.7	1.1	1.6	2.5
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		23.0	56.2	41.5	42.4	37.8	38.6
+
+Rotate: Version = rotate_v2: Cache blocking 16x16:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	0.8	0.8	1.0	1.1
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		19.0	48.8	59.3	63.6	89.9	50.0
+
+Rotate: Version = rotate_b4: Cache blocking 4x4:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	1.2	1.2	1.4	1.6	1.6
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		12.0	33.0	34.1	41.5	57.6	31.7
+
+Rotate: Version = rotate_b8: Cache blocking 8x8:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	1.0	1.0	1.1	1.2	1.4
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		14.2	38.8	43.8	52.8	68.1	38.7
+
+Rotate: Version = rotate_b16: Cache blocking 16x16:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	1.0	0.8	0.8	1.0	1.2
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		14.7	47.5	54.7	64.7	77.8	45.4
+
+Rotate: Version = rotate_b32: Cache blocking 32x32:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.7	0.7	0.7	1.0	1.2
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		20.2	56.3	66.7	67.6	77.5	52.4
+
+Rotate: Version = rotate_b64: Cache blocking 64x64:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	0.7	0.7	1.4	1.6
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		18.9	57.0	68.7	48.5	57.3	46.0
+
+Rotate: Version = rotate_b128: Cache blocking 128x128:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.6	0.7	1.1	1.5	1.6
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		23.6	55.6	40.4	43.6	58.9	42.3
+
+Smooth: Version = smooth: Current working version:
+Dim		32	64	128	256	512	Mean
+Your CPEs	20.0	19.9	19.5	19.7	19.6
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		34.7	35.0	36.0	36.4	36.9	35.8
+
+Smooth: Version = naive_smooth: Naive baseline implementation:
+Dim		32	64	128	256	512	Mean
+Your CPEs	20.7	20.1	19.7	19.3	20.4
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		33.7	34.6	35.7	37.2	35.4	35.3
+
+Summary of Your Best Scores:
+  Rotate: 52.4 (rotate_b32: Cache blocking 32x32)
+  Smooth: 35.8 (smooth: Current working version)
+===== Run 5 =====
+Teamname: 1
+Member 1: 2
+Email 1: 3
+
+Rotate: Version = naive_rotate: Naive baseline implementation:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	1.1	3.5	4.1	6.9
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		18.1	38.1	13.1	15.9	13.6	18.2
+
+Rotate: Version = rotate: Current working version:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.9	1.0	3.0	3.8	6.3
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		16.6	39.6	15.4	17.4	14.9	19.2
+
+Rotate: Version = rotate_v1: Loop interchange:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.7	0.7	1.1	1.6	2.4
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		22.4	58.6	41.2	40.9	38.8	38.6
+
+Rotate: Version = rotate_v2: Cache blocking 16x16:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	0.8	0.8	0.8	1.3
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		19.3	50.7	58.3	81.1	74.6	51.0
+
+Rotate: Version = rotate_b4: Cache blocking 4x4:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	1.3	1.3	1.5	1.4	1.6
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		11.5	31.6	31.9	47.5	58.1	31.7
+
+Rotate: Version = rotate_b8: Cache blocking 8x8:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	1.0	1.0	1.1	1.2	1.3
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		14.3	39.1	43.0	55.4	74.5	39.7
+
+Rotate: Version = rotate_b16: Cache blocking 16x16:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.8	0.8	0.9	1.0	1.0
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		18.2	48.7	54.5	63.5	90.7	48.9
+
+Rotate: Version = rotate_b32: Cache blocking 32x32:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.7	0.7	0.7	1.0	1.2
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		21.8	58.8	65.8	63.9	77.9	53.0
+
+Rotate: Version = rotate_b64: Cache blocking 64x64:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.6	0.7	0.7	1.3	1.9
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		22.8	58.7	65.1	51.7	50.5	47.0
+
+Rotate: Version = rotate_b128: Cache blocking 128x128:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.7	0.8	1.2	1.5	1.5
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		20.3	50.6	37.2	43.4	61.1	39.9
+
+Smooth: Version = smooth: Current working version:
+Dim		32	64	128	256	512	Mean
+Your CPEs	18.6	18.6	19.5	19.4	19.8
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		37.3	37.4	36.0	37.0	36.4	36.8
+
+Smooth: Version = naive_smooth: Naive baseline implementation:
+Dim		32	64	128	256	512	Mean
+Your CPEs	19.9	19.7	20.6	20.2	20.2
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		35.0	35.4	34.0	35.5	35.8	35.1
+
+Summary of Your Best Scores:
+  Rotate: 53.0 (rotate_b32: Cache blocking 32x32)
+  Smooth: 36.8 (smooth: Current working version)
