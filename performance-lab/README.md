@@ -20,6 +20,13 @@ Optimize two image-processing kernels:
   - [x] Algorithm dispatch
   - [x] Validate final rotate implementation
 - [ ] Optimize smooth
+  - [x] Analyze original implementation
+  - [x] Establish smooth baseline
+  - [x] Boundary specialization
+  - [ ] Fixed neighborhood unrolling
+  - [ ] Sliding window optimization
+  - [ ] Further data reuse
+  - [ ] Select final implementation
 - [ ] Final correctness validation
 - [ ] Compare performance
 - [ ] Document results

@@ -346,6 +346,73 @@ static pixel avg(int dim, int i, int j, pixel *src)
  * Your different versions of the smooth kernel go here
  ******************************************************/
 
+static inline pixel avg_interior(int dim,int i,int j,pixel* src)
+{
+    int red=0;
+    int green=0;
+    int blue=0;
+
+    int ii,jj;
+
+    for(ii=i-1;ii<=i+1;ii++)
+    {
+        for(jj=j-1;jj<=j+1;jj++)
+        {
+            pixel p=src[RIDX(ii,jj,dim)];
+
+            red+=p.red;
+            green+=p.green;
+            blue+=p.blue;
+        }
+    }
+
+    pixel result;
+
+    result.red=(unsigned short)(red/9);
+    result.green=(unsigned short)(green/9);
+    result.blue=(unsigned short)(blue/9);
+
+    return result;
+}
+
+char smooth_v1_descr[]="smooth_v1: Boundary specialization";
+void smooth_v1(int dim,pixel* src,pixel* dst)
+{
+    int i,j;
+
+    if(dim<=0)
+    {
+        return ;
+    }
+    if(dim==1)
+    {
+        dst[0]=src[0];
+        return ;
+    }
+
+    for(i=1;i<dim-1;i++)
+    {
+        for(j=1;j<dim-1;j++)
+        {
+            dst[RIDX(i,j,dim)]=avg_interior(dim,i,j,src);
+        }
+    }
+
+    for(j=0;j<dim;j++)
+    {
+        dst[RIDX(0,j,dim)]=avg(dim,0,j,src);
+
+        dst[RIDX(dim-1,j,dim)]=avg(dim,dim-1,j,src);
+    }
+
+    for(i=1;i<dim-1;i++)
+    {
+        dst[RIDX(i,0,dim)]=avg(dim,i,0,src);
+
+        dst[RIDX(i,dim-1,dim)]=avg(dim,i,dim-1,src);
+    }
+}
+
 /*
  * naive_smooth - The naive baseline version of smooth 
  */
@@ -382,5 +449,6 @@ void register_smooth_functions() {
     add_smooth_function(&smooth, smooth_descr);
     add_smooth_function(&naive_smooth, naive_smooth_descr);
     /* ... Register additional test functions here */
+    add_smooth_function(&smooth_v1, smooth_v1_descr);
 }
 
