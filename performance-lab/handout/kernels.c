@@ -346,6 +346,67 @@ static pixel avg(int dim, int i, int j, pixel *src)
  * Your different versions of the smooth kernel go here
  ******************************************************/
 
+static inline pixel avg_interior_unrolled(int dim,int i,int j,pixel* src)
+{
+    pixel* mid=src+RIDX(i,j,dim);
+    pixel* top=mid-dim;
+    pixel* bot=mid+dim;
+
+    int red=top[-1].red+top[0].red+top[1].red
+           +mid[-1].red+mid[0].red+mid[1].red
+           +bot[-1].red+bot[0].red+bot[1].red;
+
+    int green=top[-1].green+top[0].green+top[1].green
+             +mid[-1].green+mid[0].green+mid[1].green
+             +bot[-1].green+bot[0].green+bot[1].green;
+
+    int blue=top[-1].blue+top[0].blue+top[1].blue
+            +mid[-1].blue+mid[0].blue+mid[1].blue
+            +bot[-1].blue+bot[0].blue+bot[1].blue;
+
+    pixel result;
+    result.red=red/9;
+    result.green=green/9;
+    result.blue=blue/9;
+
+    return result;
+}
+
+char smooth_v2_descr[]="smooth_v2: Unrolled interior computation";
+void smooth_v2(int dim,pixel* src,pixel* dst)
+{
+    if(dim<=0)
+        return;
+
+    if(dim==1)
+    {
+        dst[0]=src[0];
+        return;
+    }
+
+    int i,j;
+
+    for(i=1;i<dim-1;i++)
+    {
+        for(j=1;j<dim-1;j++)
+        {
+            dst[RIDX(i,j,dim)]=avg_interior_unrolled(dim,i,j,src);
+        }
+    }
+
+    for(j=0;j<dim;j++)
+    {
+        dst[RIDX(0,j,dim)]=avg(dim,0,j,src);
+        dst[RIDX(dim-1,j,dim)]=avg(dim,dim-1,j,src);
+    }
+
+    for(i=1;i<dim-1;i++)
+    {
+        dst[RIDX(i,0,dim)]=avg(dim,i,0,src);
+        dst[RIDX(i,dim-1,dim)]=avg(dim,i,dim-1,src);
+    }
+}
+
 static inline pixel avg_interior(int dim,int i,int j,pixel* src)
 {
     int red=0;
@@ -450,5 +511,5 @@ void register_smooth_functions() {
     add_smooth_function(&naive_smooth, naive_smooth_descr);
     /* ... Register additional test functions here */
     add_smooth_function(&smooth_v1, smooth_v1_descr);
+    add_smooth_function(&smooth_v2,smooth_v2_descr);
 }
-
