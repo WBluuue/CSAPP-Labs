@@ -1,0 +1,95 @@
+===== Run 1 =====
+Teamname: 1
+Member 1: 2
+Email 1: 3
+
+Rotate: Version = rotate() function:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.6	0.6	0.6	0.9	1.0
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		23.5	64.3	74.2	76.2	95.8	60.6
+
+Smooth: Version = smooth() function:
+Dim		32	64	128	256	512	Mean
+Your CPEs	17.1	16.9	19.2	18.2	18.2
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		40.7	41.3	36.6	39.3	39.6	39.5
+
+
+bestscores:60.6:39.5:
+===== Run 2 =====
+Teamname: 1
+Member 1: 2
+Email 1: 3
+
+Rotate: Version = rotate() function:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.6	0.7	0.7	0.9	1.1
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		25.9	56.6	67.8	76.4	88.7	58.3
+
+Smooth: Version = smooth() function:
+Dim		32	64	128	256	512	Mean
+Your CPEs	18.3	17.8	19.3	19.4	19.8
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		38.0	39.2	36.4	37.0	36.5	37.4
+
+
+bestscores:58.3:37.4:
+===== Run 3 =====
+Teamname: 1
+Member 1: 2
+Email 1: 3
+
+Rotate: Version = rotate() function:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.6	0.6	0.6	0.9	1.1
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		25.3	63.2	74.6	72.2	90.0	59.9
+
+Smooth: Version = smooth() function:
+Dim		32	64	128	256	512	Mean
+Your CPEs	18.6	18.2	19.2	18.6	18.7
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		37.4	38.3	36.6	38.6	38.5	37.9
+
+
+bestscores:59.9:37.9:
+===== Run 4 =====
+Teamname: 1
+Member 1: 2
+Email 1: 3
+
+Rotate: Version = rotate() function:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.6	0.6	0.6	0.9	1.0
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		25.2	64.5	74.6	70.0	92.8	60.1
+
+Smooth: Version = smooth() function:
+Dim		32	64	128	256	512	Mean
+Your CPEs	18.3	17.9	17.4	19.1	18.8
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		38.0	39.0	40.3	37.5	38.4	38.6
+
+
+bestscores:60.1:38.6:
+===== Run 5 =====
+Teamname: 1
+Member 1: 2
+Email 1: 3
+
+Rotate: Version = rotate() function:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	0.6	0.6	0.6	1.0	1.0
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		24.1	62.4	74.5	68.7	92.7	59.0
+
+Smooth: Version = smooth() function:
+Dim		32	64	128	256	512	Mean
+Your CPEs	19.3	19.2	18.6	19.0	19.9
+Baseline CPEs	695.0	698.0	702.0	717.0	722.0
+Speedup		36.1	36.4	37.8	37.7	36.3	36.9
+
+
+bestscores:59.0:36.9:
