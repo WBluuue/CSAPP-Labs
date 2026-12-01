@@ -189,6 +189,24 @@ void rotate_v2(int dim,pixel* src,pixel* dst)
     }
 }
 
+char rotate_dispatch_descr[]="rotate_dispatch: Adaptive block size";
+
+void rotate_dispatch(int dim,pixel* src,pixel* dst)
+{
+    if(dim<=128)
+    {
+        rotate_b64(dim,src,dst);
+    }
+    else if(dim<=512)
+    {
+        rotate_b32(dim,src,dst);
+    }
+    else
+    {
+        rotate_v2(dim,src,dst);
+    }
+}
+
 char rotate_v1_descr[]="rotate_v1: Loop interchange"; 
 void rotate_v1(int dim,pixel* src,pixel* dst)
 {
@@ -250,6 +268,8 @@ void register_rotate_functions()
     
     add_rotate_function(&rotate_v3, rotate_v3_descr);
     add_rotate_function(&rotate_v4, rotate_v4_descr);
+
+    add_rotate_function(&rotate_dispatch,rotate_dispatch_descr);
 }
 
 
