@@ -1,0 +1,27 @@
+# Downloaded archives
+/cachelab-handout.tar
+
+# Generated executables
+/handout/csim
+/handout/test-trans
+/handout/tracegen
+
+# Build artifacts
+*.o
+*.data
+*-handin.tar
+
+# Generated cache results
+.csim_results
+.cache_results
+.marker
+
+# Generated traces
+lackey.trace
+trace.all
+trace.f*
+trace.tmp
+
+# Python artifacts
+__pycache__/
+*.pyc
