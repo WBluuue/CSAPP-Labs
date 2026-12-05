@@ -27,3 +27,12 @@ compile_commands.json
 # Temporary files
 *~
 *.swp
+
+# Lab handouts not included in this repository
+/malloc-lab/
+/proxy-lab/
+
+# Cache Lab generated executables
+/cache-lab/handout/csim
+/cache-lab/handout/test-trans
+/cache-lab/handout/tracegen

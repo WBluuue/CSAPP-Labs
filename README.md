@@ -1,42 +1,73 @@
 # CSAPP Labs
 
-Self-study implementations of selected laboratory assignments from *Computer Systems: A Programmer's Perspective, Third Edition (CSAPP)*.
+Selected self-study laboratory assignments from
+*Computer Systems: A Programmer's Perspective, Third Edition (CSAPP)*.
 
-This repository focuses on computer systems fundamentals, low-level performance optimization, memory efficiency, and systems programming, with an emphasis on reproducible benchmarks and quantitative performance analysis.
+This repository focuses on computer architecture, memory hierarchy,
+cache-aware algorithms, and low-level performance optimization,
+with an emphasis on reproducible benchmarks and quantitative analysis.
 
-## Labs
+## Completed Labs
 
-| Lab | Status | Focus |
+| Lab | Focus | Status |
 | --- | --- | --- |
-| [Performance Lab](./performance-lab/) | Completed | Loop optimization, cache locality, blocking, CPE analysis |
-| [Cache Lab](./cache-lab/) | Completed | Cache simulation, memory access patterns, cache-aware optimization |
-| Malloc Lab | Planned | Dynamic memory allocation, fragmentation, allocator performance |
-| Proxy Lab | Planned | Network programming, concurrency, synchronization |
+| [Performance Lab](./performance-lab/) | Loop optimization, blocking, unrolling, cache locality, CPE analysis | Completed |
+| [Cache Lab](./cache-lab/) | Cache simulation, LRU replacement, cache-aware matrix transpose | Completed |
 
-## Goals
+## Highlights
 
-- Understand computer architecture and operating system fundamentals.
-- Practice low-level performance optimization.
-- Develop cache-friendly and memory-efficient programs.
-- Build reproducible benchmarks and evaluate optimization results.
-- Analyze program performance using Linux perf and assembly.
-- Develop practical skills in systems and concurrent programming.
+### Performance Lab
+
+- Loop interchange, blocking, and loop unrolling.
+- Cache-aware optimization of image rotation and smoothing.
+- Incremental performance evaluation using CPE and execution time.
+- Correctness verification and reproducible benchmarks.
+
+### Cache Lab
+
+- Implementation of an LRU-based cache simulator.
+- Analysis of cache hits, misses, and evictions.
+- Cache-aware matrix transpose optimization.
+- Evaluation of memory access patterns and cache conflicts.
 
 ## Methodology
 
-Each lab follows an incremental development workflow:
+Each lab follows an incremental optimization workflow:
 
 1. Establish a correct baseline implementation.
-2. Identify performance bottlenecks.
-3. Propose and implement improvements incrementally.
-4. Verify correctness and measure performance.
-5. Preserve benchmark results and document optimization decisions.
+2. Measure performance and identify bottlenecks.
+3. Formulate optimization hypotheses.
+4. Implement and evaluate improvements.
+5. Verify correctness and document performance trade-offs.
 
-Where applicable, individual lab directories contain implementation details, benchmark environments, raw measurement results, and performance analysis.
+Individual lab directories contain implementation details,
+benchmark commands, measurement results, and performance analysis.
+
+## Environment
+
+- Linux (Arch Linux)
+- GCC / G++
+- GNU Make
+- Linux perf
+- hyperfine
+- AddressSanitizer and UndefinedBehaviorSanitizer
+
+## Scope
+
+This repository intentionally focuses on selected performance-oriented
+CSAPP labs rather than covering every laboratory assignment.
+
+Related topics are explored separately:
+
+- Memory allocation: Modern C++ Container Lab and Pool Allocator.
+- Networking and concurrency: Stanford CS144 and subsequent
+  high-performance networking projects.
 
 ## References
 
 - [CSAPP Official Website](https://csapp.cs.cmu.edu/)
 - [CSAPP Laboratory Assignments](https://csapp.cs.cmu.edu/3e/labs.html)
+- [Stanford CS144](https://cs144.github.io/)
 
-The original lab materials belong to their respective copyright holders.
+The original laboratory materials belong to their respective
+copyright holders.
