@@ -9,7 +9,7 @@ This repository focuses on computer systems fundamentals, low-level performance 
 | Lab | Status | Focus |
 | --- | --- | --- |
 | [Performance Lab](./performance-lab/) | Completed | Loop optimization, cache locality, blocking, CPE analysis |
-| Cache Lab | Planned | Cache simulation, memory access patterns, cache-aware optimization |
+| [Cache Lab](./cache-lab/) | Completed | Cache simulation, memory access patterns, cache-aware optimization |
 | Malloc Lab | Planned | Dynamic memory allocation, fragmentation, allocator performance |
 | Proxy Lab | Planned | Network programming, concurrency, synchronization |
 
