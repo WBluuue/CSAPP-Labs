@@ -22,15 +22,17 @@ Score: **27/27**
 
 ### Part B: Matrix Transpose
 
+![Simulated misses for the simple row-wise transpose and the optimized implementation, with reductions of 75.68%, 74.01%, and 55.90%.](../assets/charts/transpose-cache-misses.svg)
+
 | Matrix | Baseline Misses | Optimized Misses | Reduction |
 |---|---:|---:|---:|
 | 32 × 32 | 1184 | 288 | 75.68% |
 | 64 × 64 | 4724 | 1228 | 74.01% |
 | 61 × 67 | 4424 | 1951 | 55.90% |
 
-Score: **26/26**
+Score: **26/26** (8 + 8 + 10 points for the three correct transposes).
 
-**Total automated score: 53/53**
+**Total score based on individual tests: 53/53**
 
 ## Build and Test
 
@@ -45,9 +47,9 @@ make
 
 ## Notes
 
-The original grading script requires Python 2. All individual tests were successfully executed on Arch Linux using GCC and Valgrind 3.25.1.
+The original grading script requires Python 2. The total applies [its scoring rules](handout/driver.py) to [the individual test output](benchmarks/individual-tests.txt) collected on Arch Linux using GCC and Valgrind 3.25.1.
 
-Cache miss counts are measured using the official simulated cache configuration, rather than physical CPU performance counters.
+The reference cache simulator counts misses from Valgrind Lackey memory traces using `s=5, E=1, b=5` (a 1 KiB direct-mapped cache with 32-byte blocks). The reduction is `(baseline misses − optimized misses) / baseline misses`. These are simulated cache counts.
 
 ## Reference
 

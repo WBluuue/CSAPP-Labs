@@ -36,7 +36,11 @@ The final implementation reuses intermediate column sums, reducing redundant pix
 
 ## Benchmark Results
 
+The local comparisons use the five paired runs in [the final comparison log](benchmarks/final-comparison.txt).
+
 ### Rotate
+
+![Image rotation CPE by dimension for the local naive and optimized kernels, with a 3.01× overall local speedup.](../assets/charts/rotation-cpe.svg)
 
 | Dimension | Naive CPE | Optimized CPE | Speedup |
 |---:|---:|---:|---:|
@@ -48,6 +52,8 @@ The final implementation reuses intermediate column sums, reducing redundant pix
 
 ### Smooth
 
+![Image smoothing CPE by dimension for the local naive and optimized kernels, with a 4.47× overall local speedup.](../assets/charts/smoothing-cpe.svg)
+
 | Dimension | Naive CPE | Optimized CPE | Speedup |
 |---:|---:|---:|---:|
 | 32 | 23.2 | 6.7 | 3.46x |
@@ -58,16 +64,24 @@ The final implementation reuses intermediate column sums, reducing redundant pix
 
 ### Overall Performance
 
-| Kernel | Local speedup | CPE reduction | Autograder score |
+| Kernel | Local speedup | CPE reduction | Historical autograder speedup |
 |---|---:|---:|---:|
 | Rotate | 3.01x | 66.7% | 58.9 |
 | Smooth | 4.47x | 77.6% | 133.0 |
 
 All performance results were collected without sanitizer instrumentation.
 
-Per-dimension CPE values are medians of five runs. Overall local speedups are calculated from the median of five paired geometric-mean speedup ratios.
+Per-dimension CPE values are medians of five runs. For the overall local speedup, divide the optimized kernel's driver-reported geometric-mean speedup by the local naive kernel's value in the same run, then take the median of the five ratios. The common historical reference cancels in each ratio. The overall CPE reduction is `1 − 1 / local speedup`.
 
-Autograder scores use the historical baseline supplied by the original lab and should not be interpreted as local speedups.
+Historical autograder speedups are medians from [the separate autograder runs](benchmarks/final-autograder.txt), using the reference CPEs supplied by the original lab.
+
+### Optimization Progression
+
+![Local speedup for recorded rotation and smoothing optimization stages. Four-way rotation unrolling and unrolled smoothing regress from their preceding stages.](../assets/charts/optimization-progression.svg)
+
+Rotation uses [the adaptive block-size experiment](benchmarks/rotate-dispatch.txt), and smoothing uses [the column-sum reuse experiment](benchmarks/smooth-v4.txt). Each panel uses five runs in which the variants and their named naive baseline were measured together. The logs also record the working entry points, which forward to those same naive implementations.
+
+In these runs, four-way rotation unrolling trailed blocked incremental indexing, and smoothing's unrolled interior trailed boundary specialization. The recorded block-size sweep includes every tested block size.
 
 ## Experimental Findings
 

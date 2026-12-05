@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="540pt" height="277.2pt" viewBox="0 0 540 277.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Matrix Transpose Cache Misses</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Matrix Transpose Cache Misses</dc:title>
+    <dc:description>Misses counted by the reference cache simulator</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 277.2
+L 540 277.2
+L 540 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 75.6 210.672
+L 518.4 210.672
+L 518.4 60.984
+L 75.6 60.984
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans', sans-serif; fill: #45586c" transform="translate(130.727371 221.390516)">32×32</text>
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans', sans-serif; fill: #45586c" transform="translate(96.01823 232.028437)">75.68% fewer misses</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans', sans-serif; fill: #45586c" transform="translate(280.930898 221.390516)">64×64</text>
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans', sans-serif; fill: #45586c" transform="translate(246.221758 232.028437)">74.01% fewer misses</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans', sans-serif; fill: #45586c" transform="translate(431.134426 221.390516)">61×67</text>
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans', sans-serif; fill: #45586c" transform="translate(396.425286 232.028437)">55.90% fewer misses</text>
+     </g>
+    </g>
+    <g id="text_4">
+     <text style="font-size: 9.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16283c" x="297" y="249.222656" transform="rotate(-0 297 249.222656)">Matrix Dimensions (M × N)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 75.6 210.672
+L 518.4 210.672
+" clip-path="url(#p65050110f3)" style="fill: none; stroke: #dfe6ed; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #45586c" x="72.1" y="214.281258" transform="rotate(-0 72.1 214.281258)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 75.6 185.118205
+L 518.4 185.118205
+" clip-path="url(#p65050110f3)" style="fill: none; stroke: #dfe6ed; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7"/>
+     <g id="text_6">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #45586c" x="72.1" y="188.727463" transform="rotate(-0 72.1 188.727463)">1,000</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 75.6 159.564409
+L 518.4 159.564409
+" clip-path="url(#p65050110f3)" style="fill: none; stroke: #dfe6ed; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9"/>
+     <g id="text_7">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #45586c" x="72.1" y="163.173667" transform="rotate(-0 72.1 163.173667)">2,000</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <path d="M 75.6 134.010614
+L 518.4 134.010614
+" clip-path="url(#p65050110f3)" style="fill: none; stroke: #dfe6ed; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11"/>
+     <g id="text_8">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #45586c" x="72.1" y="137.619872" transform="rotate(-0 72.1 137.619872)">3,000</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <path d="M 75.6 108.456819
+L 518.4 108.456819
+" clip-path="url(#p65050110f3)" style="fill: none; stroke: #dfe6ed; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13"/>
+     <g id="text_9">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #45586c" x="72.1" y="112.066077" transform="rotate(-0 72.1 112.066077)">4,000</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_14">
+      <path d="M 75.6 82.903023
+L 518.4 82.903023
+" clip-path="url(#p65050110f3)" style="fill: none; stroke: #dfe6ed; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15"/>
+     <g id="text_10">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #45586c" x="72.1" y="86.512281" transform="rotate(-0 72.1 86.512281)">5,000</text>
+     </g>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 9.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16283c" x="34.927578" y="135.828" transform="rotate(-90 34.927578 135.828)">Simulated Cache Misses</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 95.727273 210.672
+L 146.796472 210.672
+L 146.796472 180.416306
+L 95.727273 180.416306
+z
+" clip-path="url(#p65050110f3)" style="fill: #6c7d93"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 245.930801 210.672
+L 297 210.672
+L 297 89.955871
+L 245.930801 89.955871
+z
+" clip-path="url(#p65050110f3)" style="fill: #6c7d93"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 396.134328 210.672
+L 447.203528 210.672
+L 447.203528 97.62201
+L 396.134328 97.62201
+z
+" clip-path="url(#p65050110f3)" style="fill: #6c7d93"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 146.796472 210.672
+L 197.865672 210.672
+L 197.865672 203.312507
+L 146.796472 203.312507
+z
+" clip-path="url(#p65050110f3)" style="fill: #007b76"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 297 210.672
+L 348.069199 210.672
+L 348.069199 179.291939
+L 297 179.291939
+z
+" clip-path="url(#p65050110f3)" style="fill: #007b76"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 447.203528 210.672
+L 498.272727 210.672
+L 498.272727 160.816545
+L 447.203528 160.816545
+z
+" clip-path="url(#p65050110f3)" style="fill: #007b76"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 75.6 210.672
+L 518.4 210.672
+" style="fill: none; stroke: #dfe6ed; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16283c" x="121.261872" y="174.544588" transform="rotate(-0 121.261872 174.544588)">1,184</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16283c" x="271.4654" y="84.084152" transform="rotate(-0 271.4654 84.084152)">4,724</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16283c" x="421.668928" y="91.750291" transform="rotate(-0 421.668928 91.750291)">4,424</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16283c" x="172.331072" y="197.440788" transform="rotate(-0 172.331072 197.440788)">288</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16283c" x="322.5346" y="173.420221" transform="rotate(-0 322.5346 173.420221)">1,228</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16283c" x="472.738128" y="154.944827" transform="rotate(-0 472.738128 154.944827)">1,951</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_10">
+     <path d="M 79.4 55.208297
+L 90.325 55.208297
+L 90.325 48.558297
+L 79.4 48.558297
+z
+" style="fill: #6c7d93"/>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 9.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #16283c" x="97.925" y="55.208297" transform="rotate(-0 97.925 55.208297)">Row-wise Baseline</text>
+    </g>
+    <g id="patch_11">
+     <path d="M 204.608516 55.208297
+L 215.533516 55.208297
+L 215.533516 48.558297
+L 204.608516 48.558297
+z
+" style="fill: #007b76"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 9.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #16283c" x="223.133516" y="55.208297" transform="rotate(-0 223.133516 55.208297)">Optimized Transpose</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_20">
+   <text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #16283c" x="35.1" y="31.069031" transform="rotate(-0 35.1 31.069031)">Matrix Transpose Cache Misses</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #45586c" x="35.1" y="45.020437" transform="rotate(-0 35.1 45.020437)">Misses counted by the reference cache simulator</text>
+  </g>
+  <g id="text_22">
+   <text style="font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #45586c" x="35.1" y="264.1716" transform="rotate(-0 35.1 264.1716)">Valgrind Lackey traces · direct-mapped 1 KiB cache · s=5, E=1, b=5 (32-byte blocks)</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p65050110f3">
+   <rect x="75.6" y="60.984" width="442.8" height="149.688"/>
+  </clipPath>
+ </defs>
+</svg>

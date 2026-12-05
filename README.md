@@ -14,6 +14,17 @@ with an emphasis on reproducible benchmarks and quantitative analysis.
 | [Performance Lab](./performance-lab/) | Loop optimization, blocking, unrolling, cache locality, CPE analysis | Completed |
 | [Cache Lab](./cache-lab/) | Cache simulation, LRU replacement, cache-aware matrix transpose | Completed |
 
+## Key Results
+
+| Lab | Measured improvement |
+| --- | --- |
+| [Performance Lab benchmarks](./performance-lab/README.md#benchmark-results) | **3.01×** rotation speedup and **4.47×** smoothing speedup over the local naive kernels, based on five paired runs. |
+| [Cache Lab transpose results](./cache-lab/README.md#part-b-matrix-transpose) | **75.68%**, **74.01%**, and **55.90%** fewer simulated cache misses for 32×32, 64×64, and 61×67 matrices, respectively. |
+
+![Median image smoothing CPE for the local naive and optimized kernels at five image sizes, with a 4.47× overall local speedup.](./assets/charts/smoothing-cpe.svg)
+
+![Simulated matrix transpose misses fell from 1,184 to 288, 4,724 to 1,228, and 4,424 to 1,951 for the three tested sizes.](./assets/charts/transpose-cache-misses.svg)
+
 ## Highlights
 
 ### Performance Lab
@@ -42,6 +53,17 @@ Each lab follows an incremental optimization workflow:
 
 Individual lab directories contain implementation details,
 benchmark commands, measurement results, and performance analysis.
+
+### Regenerate the charts
+
+The generator uses Python 3 and Matplotlib. From the repository root,
+create an isolated environment and regenerate the SVGs from the recorded logs.
+
+```bash
+python3 -m venv /tmp/csapp-charts-venv
+/tmp/csapp-charts-venv/bin/python -m pip install matplotlib==3.10.8
+/tmp/csapp-charts-venv/bin/python scripts/generate_charts.py
+```
 
 ## Environment
 
