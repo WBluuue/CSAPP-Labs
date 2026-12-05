@@ -34,9 +34,69 @@ static int number(const char* str)
     return (int)v;
 }
 
+static Line* cache;
+static int s=-1,E=-1,b=-1,verbose;
+static int hits,misses,evictions;
+static uint64_t tick=0;
+
+static void access_cache(uint64_t addr)
+{
+    uint64_t set=(addr>>b)&((UINT64_C(1)<<s)-1);
+    uint64_t tag=addr>>(s+b);
+
+    Line* lines=cache+set*(size_t)E;
+    Line* empty=NULL;
+    Line* victim=NULL;
+
+    ++tick;
+
+    for(int i=0;i<E;++i)
+    {
+        Line* line=&lines[i];
+
+        if(!line->valid)
+        {
+            if(!empty)
+                empty=line;
+        }
+        else
+        {
+            if(line->tag==tag)
+            {
+                ++hits;
+                line->last_used=tick;
+
+                if(verbose) printf(" hit");
+
+                return;
+            }
+
+            if(!victim ||
+               line->last_used<victim->last_used)
+                victim=line;
+        }
+    }
+
+    ++misses;
+
+    if(verbose) printf(" miss");
+
+    Line* dst=empty;
+
+    if(!dst)
+    {
+        dst=victim;
+        ++evictions;
+
+        if(verbose) printf(" eviction");
+    }
+
+    *dst=(Line){1,tag,tick};
+}
+
 int main(int argc,char** argv)
 {
-    int s=-1,E=-1,b=-1,verbose=0,opt;
+    int opt;
     const char* path=NULL;
 
     while((opt=getopt(
@@ -45,33 +105,13 @@ int main(int argc,char** argv)
     {
         switch(opt)
         {
-            case 'h':
-                usage(argv[0]);
-                return 0;
-
-            case 'v':
-                verbose=1;
-                break;
-
-            case 's':
-                s=number(optarg);
-                break;
-
-            case 'E':
-                E=number(optarg);
-                break;
-
-            case 'b':
-                b=number(optarg);
-                break;
-
-            case 't':
-                path=optarg;
-                break;
-
-            default:
-                usage(argv[0]);
-                return 1;
+            case 'h': usage(argv[0]); return 0;
+            case 'v': verbose=1; break;
+            case 's': s=number(optarg); break;
+            case 'E': E=number(optarg); break;
+            case 'b': b=number(optarg); break;
+            case 't': path=optarg; break;
+            default: usage(argv[0]); return 1;
         }
     }
 
@@ -83,6 +123,11 @@ int main(int argc,char** argv)
         return 1;
     }
 
+    uint64_t S=UINT64_C(1)<<s;
+
+    if(S>SIZE_MAX/sizeof(Line)/(size_t)E)
+        return 1;
+
     FILE* fp=fopen(path,"r");
 
     if(!fp)
@@ -91,11 +136,17 @@ int main(int argc,char** argv)
         return 1;
     }
 
-    uint64_t mask=(UINT64_C(1)<<s)-1;
-    uint64_t offset_mask=(UINT64_C(1)<<b)-1;
+    cache=calloc((size_t)S*E,sizeof(Line));
+
+    if(!cache)
+    {
+        perror("calloc");
+        fclose(fp);
+        return 1;
+    }
 
     char line[256],op;
-    uint64_t addr,records=0,accesses=0;
+    uint64_t addr;
     int size;
 
     while(fgets(line,sizeof(line),fp))
@@ -107,34 +158,27 @@ int main(int argc,char** argv)
         if(op!='L' && op!='S' && op!='M')
             continue;
 
-        uint64_t set=(addr>>b)&mask;
-        uint64_t tag=addr>>(s+b);
-        uint64_t offset=addr&offset_mask;
-
-        ++records;
-        accesses+=op=='M'?2:1;
-
         if(verbose)
-        {
-            printf(
-                "%c %" PRIx64 ",%d"
-                " -> set=%" PRIu64
-                " tag=%" PRIx64
-                " offset=%" PRIu64 "\n",
-                op,addr,size,set,tag,offset
-            );
-        }
+            printf("%c %" PRIx64 ",%d",
+                   op,addr,size);
+
+        access_cache(addr);
+
+        if(op=='M')
+            access_cache(addr);
+
+        if(verbose) putchar('\n');
     }
 
     int error=ferror(fp);
+
     fclose(fp);
+    free(cache);
 
     if(error)
         return 1;
 
-    printf("records:%" PRIu64
-           " accesses:%" PRIu64 "\n",
-           records,accesses);
+    printSummary(hits,misses,evictions);
 
     return 0;
 }
